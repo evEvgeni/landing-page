@@ -61,4 +61,34 @@
       if (pinned) show(els.find((el) => el.dataset.group === pinned));
     });
   });
+
+  // Сенсорный экран: наведения нет, поэтому пока таблица в виду — идёт авто-демо:
+  // карточка сама перебирает элементы и подсвечивает их группу. Первый тап отдаёт управление человеку.
+  if (!App.fine && !App.still) {
+    let timer = null;
+    let i = 0;
+    let stopped = false;
+    const stop = () => {
+      stopped = true;
+      clearInterval(timer);
+      timer = null;
+      focusGroup(pinned);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      if (stopped) return;
+      if (e.isIntersecting && !timer) {
+        timer = setInterval(() => {
+          i = (i + 1) % els.length;
+          show(els[i]);
+          focusGroup(els[i].dataset.group);
+        }, 2200);
+      } else if (!e.isIntersecting && timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }, { threshold: 0.3 });
+    io.observe(grid);
+    grid.addEventListener('pointerdown', stop, { once: true });
+    groups.forEach((b) => b.addEventListener('pointerdown', stop, { once: true }));
+  }
 })();

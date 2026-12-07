@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Евгений — AI agentic engineer</title>
+  <title>Евгений AI agentic engineer</title>
   <meta name="description" content="Проектирую автономных ИИ-агентов, которые доводят задачи до результата.">
   <meta name="theme-color" content="#dc0000">
   <script>
@@ -22,18 +22,21 @@
   <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/robotoflex-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/sofiasans-xcond-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=48">
+  <link rel="stylesheet" href="style.css?v=61">
   <!-- Обычные скрипты, а не модули: страница работает и при открытии файла напрямую (file://) -->
   <script src="js/core.js?v=48" defer></script>
   <script src="js/loader.js?v=48" defer></script>
   <script src="js/net.js?v=48" defer></script>
-  <script src="js/cursor.js?v=48" defer></script>
+  <script src="js/cursor.js?v=50" defer></script>
   <script src="js/scramble.js?v=48" defer></script>
-  <script src="js/scroll.js?v=48" defer></script>
-  <script src="js/nav.js?v=48" defer></script>
-  <script src="js/skills.js?v=48" defer></script>
-  <script src="js/easter.js?v=48" defer></script>
-  <script src="js/footer.js?v=48" defer></script>
+  <script src="js/scroll.js?v=49" defer></script>
+  <script src="js/nav.js?v=49" defer></script>
+  <script src="js/skills.js?v=49" defer></script>
+  <script src="js/touch-demo.js?v=1" defer></script>
+  <script src="js/easter.js?v=49" defer></script>
+  <script src="js/footer.js?v=49" defer></script>
+  <script src="js/project-link.js?v=1" defer></script>
+  <script src="js/feedback.js?v=3" defer></script>
 </head>
 <body>
   <!-- Заставка: логотип появляется с «ударом», камера влетает в ромб,
@@ -60,7 +63,7 @@
     <nav class="nav__links" aria-label="Разделы">
       <a href="#projects">Проекты</a>
       <a href="#skills">Технологии</a>
-      <a href="#contacts">Контакты</a>
+      <a href="#feedback">Обратная связь</a>
     </nav>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
       <span class="nav__menu-label">Меню</span><span class="nav__burger" aria-hidden="true"><i></i><i></i></span>
@@ -73,9 +76,10 @@
       <li><a href="#hero"><small>01</small>Главная</a></li>
       <li><a href="#projects"><small>02</small>Проекты</a></li>
       <li><a href="#skills"><small>03</small>Технологии</a></li>
-      <li><a href="#contacts"><small>04</small>Контакты</a></li>
+      <li><a href="#feedback"><small>04</small>Обратная связь</a></li>
+      <li><a href="#contacts"><small>05</small>Контакты</a></li>
     </ol>
-    <p class="menu__foot">hello@example.com</p>
+    <p class="menu__foot">zhenyadashkevichh@gmail.com</p>
   </div>
 
   <a class="to-top" href="#hero" data-to-top aria-label="Наверх">
@@ -94,7 +98,7 @@
         </h1>
         <h2 class="hero__sub" data-reveal>Проектирую ИИ-агентов, которые доводят задачи до результата</h2>
         <div class="actions" data-reveal>
-          <a class="btn" href="mailto:hello@example.com">Связаться со мной</a>
+          <a class="btn" href="mailto:zhenyadashkevichh@gmail.com">Связаться со мной</a>
           <a class="btn btn--light" href="#projects">Мои проекты</a>
         </div>
       </div>
@@ -187,7 +191,7 @@
         </header>
 
         <div class="project-list">
-          <a class="project" href="https://github.com/your-name/support-agent" data-reveal>
+          <a class="project" href="support-agent.html" data-page data-reveal>
             <div class="project__top">
               <div class="project__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
@@ -206,7 +210,7 @@
             </div>
           </a>
 
-          <a class="project" href="https://github.com/your-name/review-agent" data-reveal>
+          <a class="project" href="review-agent.html" data-page data-reveal>
             <div class="project__top">
               <div class="project__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg>
@@ -225,7 +229,7 @@
             </div>
           </a>
 
-          <a class="project" href="https://github.com/your-name/research-crew" data-reveal>
+          <a class="project" href="research-crew.html" data-page data-reveal>
             <div class="project__top">
               <div class="project__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -244,7 +248,7 @@
             </div>
           </a>
 
-          <a class="project" href="https://github.com/your-name/ops-autopilot" data-reveal>
+          <a class="project" href="ops-autopilot.html" data-page data-reveal>
             <div class="project__top">
               <div class="project__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
@@ -378,63 +382,79 @@
         </div>
       </div>
     </section>
+
+    <!-- Секция 4: обратная связь -->
+    <section class="section feedback" data-theme="ink" id="feedback" data-title="Обратная связь">
+      <div class="container feedback__layout">
+        <header class="feedback__intro">
+          <h2 class="feedback__title" data-reveal>Обратная связь</h2>
+          <p data-reveal>Расскажите о проекте или задаче, и я свяжусь с вами в течение дня</p>
+        </header>
+        <div class="feedback__card" data-reveal>
+          <form class="feedback__form" data-feedback>
+            <div class="feedback__row">
+              <label class="feedback__field">
+                <span>Имя</span>
+                <input class="feedback__input" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Ваше имя" required>
+              </label>
+              <label class="feedback__field">
+                <span>Почта или Telegram</span>
+                <input class="feedback__input" name="contact" type="text" maxlength="80" autocomplete="email" placeholder="Email или @telegram" required>
+              </label>
+            </div>
+            <label class="feedback__field">
+              <span>Сообщение</span>
+              <textarea class="feedback__input feedback__textarea" name="message" rows="4" maxlength="1000" placeholder="Расскажите о проекте" required></textarea>
+            </label>
+            <div class="feedback__foot">
+              <button class="btn btn--light feedback__send" type="submit">Отправить</button>
+            </div>
+          </form>
+          <div class="feedback__done" data-feedback-done hidden>
+            <b>Письмо готово к отправке</b>
+            <p>Осталось нажать «Отправить» в почтовой программе. Если она не открылась, напишите напрямую на <a href="mailto:zhenyadashkevichh@gmail.com">zhenyadashkevichh@gmail.com</a> или в <a href="https://t.me/eshwartz">Telegram</a>.</p>
+            <button class="feedback__again" type="button" data-feedback-again>Написать ещё</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="footer" data-theme="rosso" id="contacts" data-title="Контакты">
-    <div class="footer__main">
+    <div class="footer__cols" data-reveal>
       <div class="footer__cta">
-        <p class="footer__status" data-reveal><i aria-hidden="true"></i>Открыт к новым проектам</p>
         <h2 class="footer__title" data-reveal>Есть задача для ИИ&#8209;агента?</h2>
-        <p class="footer__text" data-reveal>Расскажите, что нужно автоматизировать, и я отвечу в течение дня. Первая консультация бесплатно.</p>
+        <p class="footer__text" data-reveal>Расскажите, что нужно автоматизировать, и я отвечу в течение дня</p>
         <div class="actions footer__actions" data-reveal>
-          <button class="btn" type="button" data-copy="hello@example.com" aria-label="Скопировать почту hello@example.com">
-            hello@example.com
+          <button class="btn" type="button" data-copy="zhenyadashkevichh@gmail.com" aria-label="Скопировать почту zhenyadashkevichh@gmail.com">
+            zhenyadashkevichh@gmail.com
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
           </button>
-          <a class="btn btn--light" href="https://t.me/your_name">Написать в Telegram</a>
+          <a class="btn btn--light" href="https://t.me/eshwartz">Написать в Telegram</a>
         </div>
       </div>
-      <dl class="footer__now" data-reveal>
-        <div><dt>Где</dt><dd>Минск, работаю удалённо</dd></div>
-        <div><dt>Местное время</dt><dd><time data-clock data-tz="Europe/Minsk">12:00</time> <span>UTC+3</span></dd></div>
-        <div><dt>Формат</dt><dd>проекты и полная занятость</dd></div>
-        <div><dt>Ответ</dt><dd>в течение дня</dd></div>
-      </dl>
-    </div>
-
-    <nav class="footer__cols" aria-label="Карта сайта" data-reveal>
-      <div class="footer__col">
-        <h3>Навигация</h3>
-        <ul>
-          <li><a href="#hero">Главная</a></li>
-          <li><a href="#projects">Проекты</a></li>
-          <li><a href="#skills">Технологии</a></li>
-          <li><a href="#contacts">Контакты</a></li>
-        </ul>
-      </div>
-      <div class="footer__col">
+      <nav class="footer__col" aria-label="Проекты">
         <h3>Проекты</h3>
         <ul>
-          <li><a href="https://github.com/your-name/support-agent">Support Agent</a></li>
-          <li><a href="https://github.com/your-name/review-agent">Review Agent</a></li>
-          <li><a href="https://github.com/your-name/research-crew">Research Crew</a></li>
-          <li><a href="https://github.com/your-name/ops-autopilot">Ops Autopilot</a></li>
+          <li><a href="support-agent.html">Support Agent</a></li>
+          <li><a href="review-agent.html">Review Agent</a></li>
+          <li><a href="research-crew.html">Research Crew</a></li>
+          <li><a href="ops-autopilot.html">Ops Autopilot</a></li>
         </ul>
-      </div>
-      <div class="footer__col">
+      </nav>
+      <nav class="footer__col" aria-label="Связь">
         <h3>Связь</h3>
         <ul>
-          <li><a href="mailto:hello@example.com">Почта</a></li>
-          <li><a href="https://t.me/your_name">Telegram</a></li>
-          <li><a href="https://github.com/your-name">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/your-name">LinkedIn</a></li>
+          <li><a href="mailto:zhenyadashkevichh@gmail.com">Почта</a></li>
+          <li><a href="https://t.me/eshwartz">Telegram</a></li>
+          <li><a href="https://github.com/evEvgeni">GitHub</a></li>
         </ul>
-      </div>
-    </nav>
+      </nav>
+    </div>
 
     <div class="footer__bottom">
       <p class="footer__copy">© <span data-year>2026</span> Евгений Шварц</p>
-      <p class="footer__hint">Подсказка: наберите <kbd>agent</kbd></p>
     </div>
   </footer>
   <div class="toast" role="status" aria-live="polite" data-toast></div>

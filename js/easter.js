@@ -16,7 +16,7 @@
   });
 
   console.log(
-    '%c Е.Ш. %c Любите заглядывать под капот? Я тоже. Напишите: hello@example.com',
+    '%c Е.Ш. %c Любите заглядывать под капот? Я тоже. Напишите: zhenyadashkevichh@gmail.com',
     'background:#dc0000;color:#fff;font-weight:800;padding:4px 8px;border-radius:4px',
     'color:inherit;padding:4px'
   );

@@ -1,8 +1,31 @@
-// Свой курсор: точка и кольцо, которое догоняет её с инерцией.
-// Только для мыши: на сенсорных экранах и при reduced motion ничего не включается.
+// Свой курсор: точка и кольцо вокруг неё, оба движутся синхронно с мышью.
+// На сенсорных экранах курсора нет — вместо него кольцо-пульс в точке тапа.
+// При reduced motion ничего не включается.
 (() => {
-  if (!App.fine || App.still) return;
-  const { pointer, lerp } = App;
+  if (App.still) return;
+  const { pointer } = App;
+
+  // Цвет под тему секции: на красном и чёрном — жёлтый, на светлом — красный.
+  // Пишем прямо в элементы курсора: переменная на <html> пересчитывала бы стили всей страницы
+  const colors = { rosso: 'var(--giallo)', ink: 'var(--giallo)', paper: 'var(--rosso)' };
+  const colorAt = (target) => {
+    const t = target instanceof Element ? target.closest('[data-theme]') : null;
+    return colors[t?.dataset.theme] || colors.ink;
+  };
+
+  if (!App.fine) {
+    addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse') return;
+      const el = document.createElement('div');
+      el.className = 'cursor-tap';
+      el.setAttribute('aria-hidden', 'true');
+      el.style.setProperty('--cursor', colorAt(e.target));
+      el.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      document.body.append(el);
+      el.addEventListener('animationend', () => el.remove());
+    });
+    return;
+  }
 
   // Два отдельных fixed-элемента: так каждый движется со своей скоростью
   const make = (cls) => { const el = document.createElement('div'); el.className = cls; el.setAttribute('aria-hidden', 'true'); document.body.append(el); return el; };
@@ -16,9 +39,7 @@
   document.documentElement.addEventListener('pointerleave', () => App.root.classList.add('is-cursor-away'));
   document.documentElement.addEventListener('pointerenter', () => pointer.active && wake());
 
-  // Цвет под тему секции: на красном и чёрном — жёлтый, на светлом — красный.
-  // Пишем прямо в элементы курсора: переменная на <html> пересчитывала бы стили всей страницы
-  const colors = { rosso: 'var(--giallo)', ink: 'var(--giallo)', paper: 'var(--rosso)' };
+  // Цвет под тему секции и под клетки таблицы стека
   let color = '';
   document.addEventListener('pointerover', (e) => {
     const t = e.target;
@@ -34,15 +55,13 @@
   document.addEventListener('pointerdown', () => ring.classList.add('is-down'));
   document.addEventListener('pointerup', () => ring.classList.remove('is-down'));
 
-  const r = { x: pointer.x, y: pointer.y };
   let lx = -1, ly = -1;
   App.loop(() => {
     if (!pointer.active) return;
-    // Кольцо догнало точку и мышь стоит — кадр ничего не пишет
-    if (lx === pointer.x && ly === pointer.y && Math.abs(r.x - lx) < 0.1 && Math.abs(r.y - ly) < 0.1) return;
+    // Мышь стоит — кадр ничего не пишет
+    if (lx === pointer.x && ly === pointer.y) return;
     lx = pointer.x; ly = pointer.y;
-    r.x = lerp(r.x, lx, 0.22); r.y = lerp(r.y, ly, 0.22);
     dot.style.transform = `translate3d(${lx}px, ${ly}px, 0)`;
-    ring.style.transform = `translate3d(${r.x.toFixed(1)}px, ${r.y.toFixed(1)}px, 0)`;
+    ring.style.transform = `translate3d(${lx}px, ${ly}px, 0)`;
   });
 })();
