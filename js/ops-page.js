@@ -10,13 +10,6 @@
   const onScroll = () => nav?.classList.toggle('is-scrolled', scrollY > 40);
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-  let fromIndex = false;
-  try { fromIndex = sessionStorage.getItem('from-index') === '1'; } catch (e) {}
-  $$('[data-back]').forEach((a) => a.addEventListener('click', (e) => {
-    if (!fromIndex || history.length < 2) return;
-    e.preventDefault();
-    history.back();
-  }));
   const root = App.root;
   if (root.classList.contains('is-wiping')) {
     const wipe = $('.wipe--page');
